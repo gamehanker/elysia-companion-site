@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="艾莉的房間：Elysia 桌寵的互動式展示、成長相簿、技術文件與未來路線圖。">
+<meta name="theme-color" content="#f4e5dc">
+<title>艾莉的房間 · Elysia Desktop Pet</title>
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/marked.umd.js"></script>
+<script defer src="data/project-data.js"></script>
+<script defer src="data/site-config.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="topbar">
+  <a class="brand" href="#room"><span class="brand-icon">✿</span><span><b>艾莉的房間</b><small>ELYSIA'S LITTLE WORLD</small></span></a>
+  <nav class="main-nav" aria-label="網站模式">
+    <button class="nav-btn active" data-mode="room" aria-pressed="true">⌂ 房間探索</button>
+    <button class="nav-btn" data-mode="docs" aria-pressed="false">▤ 專案文件</button>
+  </nav>
+  <div class="header-status"><span class="status-dot"></span><span>正式版 <b id="stableVersion"></b></span></div>
+</header>
+<main id="main">
+  <section id="roomView" class="room-view" aria-label="艾莉的互動房間">
+    <div class="intro"><div class="eyebrow">A LITTLE WORLD OF COMPANIONSHIP</div><h1>歡迎來到艾莉的房間<span>♪</span></h1><p>在這裡，陪伴有了自己的小世界。點擊房間裡的物品，探索艾莉的故事、功能與未來。</p></div>
+    <div class="room-shell">
+      <div id="roomStage" class="room-stage">
+        <img class="room-bg visible" id="roomBgA" data-room="afternoon" alt="溫馨的艾莉房間，有書架、相簿、沙發、電腦、窗戶和茶具" src="assets/rooms/afternoon.webp">
+        <img class="room-bg" id="roomBgB" alt="" aria-hidden="true">
+        <div class="room-shade"></div>
+        <div class="room-top"><span class="room-caption"><span class="live-dot"></span> 艾莉的小世界 <span class="room-caption-divider">/</span> <span id="roomTime">午後</span></span><button id="toggleHints" class="glass-btn" aria-pressed="true">✧ 顯示提示</button></div>
+        <div id="hotspots"></div>
+        <button id="petAvatar" class="pet-avatar" aria-label="與艾莉互動，播放下一個動作"><img id="petGif" src="assets/characters/wave.gif" alt="艾莉揮手"><span>艾莉 ♡</span></button>
+        <div class="tea-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="lightParticles" class="light-particles" aria-hidden="true"></div>
+        <div class="speech" aria-live="polite"><div class="speech-name">✿ 艾莉</div><p id="petQuote">歡迎來到我的房間～要一起喝杯茶嗎？</p></div>
+      </div>
+      <div class="room-toolbar"><div class="toolbar-left"><span class="subtle-label">房間時間</span><div class="time-buttons" id="timeButtons"></div></div><button id="autoTime" class="secondary-btn" aria-pressed="false">依照本地時間</button></div>
+    </div>
+    <div class="explore-title"><div><span class="eyebrow">EXPLORE THE ROOM</span><h2>房間裡的小秘密</h2></div><p>也可以直接從這裡前往各區域。</p></div>
+    <div class="quick-grid" id="quickGrid"></div>
+    <div class="explore-title"><div><span class="eyebrow">PROJECT STATUS</span><h2>目前的艾莉</h2></div><p>正式、研究、封存與規劃分開記錄。</p></div><div id="versionStrip" class="version-strip"></div><aside class="notice"><b>版本說明</b><span>展示包含正式版、研究封存版與未來規劃。所有狀態均依正式開發紀錄區分，不代表瀏覽器正在執行桌寵程式。</span><button data-action="docs">完整技術文件 →</button></aside>
+  </section>
+  <section id="docsView" class="docs-view" hidden>
+    <div class="doc-header"><div><div class="eyebrow">DEVELOPER CENTER</div><h1>艾莉的開發筆記</h1><p>完整正式文件 · 保留歷史版本、驗收、限制與研究狀態</p></div><a class="secondary-btn" href="content/PROJECT_README.md" download="README.md">下載原始 Markdown</a></div>
+    <div class="doc-layout">
+      <aside class="doc-sidebar"><label for="docSearch">搜尋技術文件</label><input id="docSearch" placeholder="版本、功能、關鍵字" autocomplete="off"><div id="searchResults" aria-live="polite"></div><h3>文件目錄</h3><nav id="docToc" aria-label="文件目錄"></nav></aside>
+      <article id="docContent" class="markdown-body"></article>
+    </div>
+  </section>
+</main>
+<footer><span>✿ Elysia Desktop Pet · 一起走過的每一步</span><span id="footerVersion"></span><a id="repoLink" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<dialog id="sceneDialog" aria-labelledby="sceneTitle">
+  <div class="modal-header"><div><div id="sceneEyebrow" class="eyebrow">ELYSIA'S LITTLE WORLD</div><h2 id="sceneTitle"></h2></div><button id="closeScene" class="close-btn" aria-label="關閉並回到房間">×</button></div>
+  <div id="sceneBody" class="modal-body"></div>
+</dialog>
+<noscript>此網站需要 JavaScript 才能進行房間互動。<a href="content/PROJECT_README.md">開啟完整正式文件</a>。</noscript>
+</body>
+</html>
