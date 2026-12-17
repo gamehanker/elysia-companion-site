@@ -80,11 +80,12 @@
   function petScene() {
     const a=C.animations[state.anim];
     showScene("與艾莉相處","DESKTOP COMPANION",`<div class="pet-stage"><img id="scenePetGif" src="${esc(asset("assets/characters/"+a.file))}" alt="艾莉${esc(a.label)}"><div><span class="status-pill stable">角色動畫展示</span><h3>今天也要好好陪伴你♪</h3><p id="scenePetQuote">${esc(a.quote)}</p><div class="pet-controls">${Object.entries(C.animations).map(([id,v])=>button(v.label,`data-anim="${id}"`)).join("")}</div><p class="info-note">此處使用原始桌寵 GIF，為網頁展示，非 Windows 桌寵 Runtime。</p></div></div><div class="panel-info" id="petDetails"></div>`);
-    renderMarkdown("### "+D.features[0].title+"\n"+D.features[0].markdown,$("petDetails"));
+    const pet=D.features.find(f=>f.title.startsWith("桌寵本體"));
+    renderMarkdown("### "+pet.title+"\n"+pet.markdown,$("petDetails"));
   }
   function featureScene(i=0) {
     state.feature=Math.max(0,Math.min(i,D.features.length-1));
-    showScene("艾莉的電腦","FEATURE SHOWCASE",`<div class="scene-picture computer"><div class="screen-content" id="screenContent"></div></div><div class="tabs" id="featureTabs" role="tablist" aria-label="功能分類"></div><div class="panel-info" id="featureDetail"></div><p class="info-note">功能內容直接取自正式版本文件；開發封存與未發布項目請參閱相簿及完整技術文件。</p>`);
+    showScene("艾莉的電腦","FEATURE SHOWCASE",`<div class="scene-picture computer"><div class="screen-content" id="screenContent"></div></div><div class="tabs" id="featureTabs" role="tablist" aria-label="功能分類"></div><div class="panel-info" id="featureDetail"></div><p class="info-note">這裡展示桌寵的正式功能。研究與封存版本收錄在回憶相簿。</p>`);
     renderFeature(state.feature);
   }
   function renderFeature(i) {
@@ -105,16 +106,16 @@
     $("historySelect").value=String(i);$("prevHistory").disabled=i===0;$("nextHistory").disabled=i===history.length-1;
   }
   function roadmapScene() {
-    showScene("未來的約定",D.roadmapTitle,`<div class="scene-picture calendar"><div class="calendar-grid" id="calendarGrid"></div></div><div class="panel-info" id="roadmapDetail"></div><p class="info-note">這些項目為產品化規劃，並非已發布功能。各 Part 的開發狀態以正式文件為準。</p><button class="secondary-btn" data-action="docs-full">閱讀完整路線圖與範圍 →</button>`);
+    showScene("發布日曆",D.roadmapTitle,`<div class="scene-picture calendar"><div class="calendar-grid" id="calendarGrid"></div></div><div class="panel-info" id="roadmapDetail"></div><p class="info-note">點選日期格，看看正式版實際測過哪些情境。</p><button class="secondary-btn" data-action="docs-full">閱讀版本紀錄與限制 →</button>`);
     renderRoadmap(state.roadmap);
   }
   function renderRoadmap(i) {
     state.roadmap=i;let p=D.roadmap[i];
     $("calendarGrid").innerHTML=D.roadmap.map((x,n)=>`<button data-roadmap="${n}" class="calendar-task ${i===n?"active":""}" aria-pressed="${i===n}"><b>${esc(x.part)}</b>${esc(x.title.split("｜")[0])}</button>`).join("");
-    $("roadmapDetail").innerHTML=`<span class="status-pill">Part ${esc(p.part)} · 規劃</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>`;
+    $("roadmapDetail").innerHTML=`<span class="status-pill">${esc(D.stable)} · 正式版</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>`;
   }
   function notebookScene() {
-    showScene("艾莉的開發筆記","DEVELOPER CENTER",`<div class="scene-picture notebook"><div class="album-page left"><div class="eyebrow">TECHNICAL DOCUMENTATION</div><h3>正式專案文件</h3><div class="version-big">${esc(D.stable)}</div><p>完整功能、歷史、驗收與已知限制。</p></div><div class="album-page right"><h3>目錄</h3><p>版本狀態<br>正式版功能<br>開發歷程<br>研究與封存<br>未來規劃<br>隱私與安全</p></div></div><div class="panel-info"><h3>完整技術文件</h3><p>正式 README 的全部文字、表格、連結與技術紀錄原樣保留，並提供搜尋、側邊目錄及 Markdown 下載。</p><button class="secondary-btn" data-action="docs-full">進入正式閱讀模式 →</button></div>`);
+    showScene("艾莉的開發筆記","DEVELOPER CENTER",`<div class="scene-picture notebook"><div class="album-page left"><div class="eyebrow">TECHNICAL DOCUMENTATION</div><h3>正式專案文件</h3><div class="version-big">${esc(D.stable)}</div><p>完整功能、歷史、驗收與已知限制。</p></div><div class="album-page right"><h3>目錄</h3><p>版本狀態<br>正式版功能<br>開發歷程<br>研究與封存<br>發布紀錄<br>隱私與安全</p></div></div><div class="panel-info"><h3>完整技術文件</h3><p>可搜尋歷代版本、正式功能、真人測試結果與已知限制。</p><button class="secondary-btn" data-action="docs-full">進入正式閱讀模式 →</button></div>`);
   }
   function mobileScene() {
     const feature=D.features.find(f=>/手機連動/.test(f.title));

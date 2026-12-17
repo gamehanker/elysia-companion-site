@@ -35,11 +35,11 @@ history=groups(get("開發歷程")["body"])
 # 最新研究、封存、未來規劃從目前版本表自動加入；歷史表已包含的版本不重複。
 known={i["version"] for g in history for i in g["items"]}
 extra=[]
-for s in status:
+for s in sorted(status, key=lambda row: row["version"].startswith(version.group(1)+" — ")):
     v=s["version"].split(" — ")[0]
-    if v not in known and any(k in s["role"] for k in ["研究","封存","下一階段","開發","規劃"]):
+    if v not in known and any(k in s["role"] for k in ["研究","封存","正式版"]):
         extra.append({"version":v,"title":s["role"],"description":s["description"]});known.add(v)
-if extra:history.append({"title":"研究、封存與未來","items":extra})
+if extra:history.append({"title":"從手部互動研究到正式發布","items":extra})
 # 自動尋找目前有數字 Part 路線圖表的版本章節，最後一份為最新規劃。
 roadmap=[];roadmap_title="未來規劃"
 for s in sections:

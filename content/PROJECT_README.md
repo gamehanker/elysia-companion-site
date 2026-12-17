@@ -1,107 +1,53 @@
-# Elysia Desktop Pet｜艾莉西亞互動桌寵
+# 日常艾莉｜艾莉的房間
 
-> 從一個會在桌面上活動的小小角色，逐步成長為能與使用者互動、理解情境並提供個人化陪伴的 Windows 桌寵。
+**正式版：v3.0（Product Edition）**
 
-艾莉西亞（艾莉）是一款以 Windows 為主要平台的互動式桌寵。她能在桌面走動、站在一般應用程式視窗上、播放角色動畫與台詞、進行 AI 對話及手勢互動，也能在限定範圍內感知《二重螺旋》的遊戲狀態，將已確認的事件傳遞到私人手機頁面。
-
-本專案並非單純的聊天機器人，而是首先建立一個具有角色行為與動畫的桌寵，再逐步擴充感知、互動及 AI 陪伴能力。
+《二重螺旋》裡，一場連戰可能有好幾輪。艾莉在 Windows 桌面上留意戰況，等到整批打完，才把通知送到已啟用推播的手機。
 
 ## 目前版本
 
-**正式版：v2.8a.1（Mini Skill System 資料保留熱修復版）**
-
-| 用途 | 版本 | 目前狀態 |
+| 用途 | 版本 | 紀錄 |
 | --- | --- | --- |
-| 正式版／日常穩定基準 | **v2.8a.1 — Data Preservation Hotfix** | 已驗證、合併與部署。正式功能基準 `5ae77d3`；截至 2026-12-07，原有紀錄中的 main／正式版本基準為 `b40bfdc`。 |
-| 前一正式版 | v2.8a — Mini Skill System | 已發布，歷史功能基準 `a13de72`。 |
+| 正式版 | v3.0 — Product Edition | 2026-12-17 發布於 Windows x64。沿用二重螺旋辨識與手機推播，整合八分類控制中心、生活助手與 AI 工具確認。 |
+| 前一正式版 | v2.8a.1 — Data Preservation Hotfix | 修正設定與個人資料保存問題，保留既有資料。 |
 | 歷史研究版 | v2.9a — Hand Interaction Extension | 研究檢查點 `742881b`；Part 1、2 PASS，Part 3 研究暫停，尚未完成正式空中書寫整合；未合併、未發布。 |
 | 開發封存版 | v2.10 — Personal AI Companion / Development Final | 已封存至 `8001f8f`；開發標籤 `v2.10-dev-final`，保留已實作功能、研究成果及未完成驗收。**不是正式發布版本。** |
-| 下一階段 | v3.0 — Product Edition | 已有產品化企劃；開發分支以 v2.10 封存點為基礎建立，Part 1 尚未開始。未發布。 |
 
-版本狀態依正式紀錄與開發檢查點整理，並不表示所有開發分支中的功能都已進入 main。版本編號與開發、驗收、合併、發布、部署狀態分開管理；`a`、`b`、`c` 等為功能迭代編號，不等同於 Alpha／Beta。
+## 正式版功能｜v3.0
 
-- [v2.8a.1 正式發布紀錄](docs/releases/v2_8a_1_release.md)
-- [v2.8a 歷史發布紀錄](docs/releases/v2_8a_release.md)
-- [版本管理規範](VERSIONING.md)
-- [完整更新日誌](CHANGELOG.md)
+### 二重螺旋
 
----
+**扼守連戰中，艾莉會跟著戰況反應。** 她辨識輪數、連戰與終局。中途換輪時手機保持安靜，確認整批結束後才推播。
 
-## 正式版功能｜v2.8a.1
+遊戲在前景時，艾莉透過 Windows Graphics Capture 擷取畫面，只在記憶體分析指定區域。看不清楚就保留未知狀態，不猜輪數，也不操作遊戲。
 
-以下僅列出正式版已有的功能；後面的研究封存與未來規劃不包含在本節。
-
-### 桌寵本體與角色行為
-
-- 桌面拖曳、重力落下、螢幕邊界與工作區域限制。
-- 在一般 Windows 視窗上緣站立、隨視窗移動；視窗消失後重新落下。
-- 自主走動、跨螢幕、閱讀、休息、坐下、睡覺及互動反應。
-- 普通、陪讀、休息、睡覺和活潑五種模式。
-- 動畫狀態機、優先順序、轉場、冷卻時間與角色台詞氣泡。
-- 設定及個人狀態保存、自我檢查與穩定性維護。
-
-特殊視窗、全螢幕或非一般 Windows 視窗的互動存在限制。
-
-### 台詞與情境反應
-
-- 以 320 條正式角色台詞為基礎，支援分類、語氣、權重、近期歷史與冷卻。
-- 每日首次見面、久離回歸、應用程式情境與互動節奏反應。
-- 根據狀況選擇說話、播放動作，或保持安靜。
-- 可獨立關閉角色反應，不影響原有手機事件與通知設定。
+驅離可辨識模式，完整事件與連戰判定仍關閉。v3.0 沿用既有辨識與推播機制。
 
 ### AI 對話
 
-- 點擊艾莉開啟桌邊輸入框，支援中文輸入法與回覆氣泡。
-- 完整聊天視窗、多段對話紀錄、近期上下文及對話摘要。
-- 在桌寵內設定 Groq、模型及 API 金鑰。
-- 金鑰由 Windows 認證管理員保管；聊天資料與摘要保存在本機 SQLite。
+點一下艾莉，用中文在桌邊聊天。回覆會出現在氣泡裡，也可以開啟聊天視窗，接續不同對話。近期內容與摘要讓她能接續前面的話題。
 
-[AI 對話操作說明](docs/v2_6a_dialogue_product_ux.md)
+若要透過 AI 操作生活助手工具，每次都要由使用者確認才會執行。
+
+### 生活助手
+
+八分類控制中心把計時、提醒、待辦、活動與收藏放在一起，也提供長期記憶與語音入口。語音尚未完成人工驗證。
+
+### 桌寵本體
+
+把艾莉拖到一般視窗上緣，她會站穩並跟著視窗移動。她也會自己走動、跨螢幕活動，從 320 條台詞中挑選適合見面、返回或目前程式情境的回應。部分全螢幕與特殊視窗有限制。
 
 ### 手勢互動
 
-- 以攝影機辨識四種正式靜態手勢，分別對應角色台詞。
-- 包含 UNKNOWN／NO_HAND、穩定確認、釋放門與冷卻機制。
-- 攝影機預設關閉；須另行準備所需依賴與本機模型。
-- 靜態手勢台詞不寫入 AI 聊天紀錄。
+啟用攝影機並備妥本機模型後，張掌、握拳、剪刀手或比讚都會觸發角色台詞。手勢回應不寫入聊天紀錄。攝影機預設關閉。
 
-[手勢安裝與模型](docs/v2_7a_hand_gesture_part1.md) · [v2.7a 驗收範圍](docs/releases/v2_7a_release.md)
+### 手機連動
 
-### Mini Skill System｜迷你技能系統
+透過區域網路或自行啟用的 Tailscale，在私人手機頁面查看遊戲狀態。服務、遠端連線與 PWA 推播需各自啟用，失敗推播預設關閉。關閉角色反應不會改變通知設定。
 
-統一桌寵的功能呼叫入口，為後續多模態互動建立共同基礎。
+### 迷你技能
 
-| Action ID | 功能 |
-| --- | --- |
-| `dialogue.say` | 顯示角色台詞 |
-| `chat.open` | 開啟 AI 聊天 |
-| `chat.history` | 開啟聊天歷史 |
-| `settings.open` | 開啟設定 |
-
-ActionRouter 負責分派動作，ActionRegistry 管理已註冊功能與用途。本版不會自動載入外掛，也不包含 AI 自動工具執行。
-
-[技能核心](docs/v2_8a_part1_skill_core.md) · [Router 整合](docs/v2_8a_part3_router_integration.md)
-
-### 應用程式／遊戲感知
-
-- Windows 前景程式分類及應用情境辨識。
-- 共用 Recognition Core、辨識設定檔、ROI、Detector 及 Scene Resolver。
-- 《二重螺旋》以 WGC 取得前景畫面，在 RAM 中分析有限區域。
-- 扼守與驅離模式設定；驅離的完整事件與連戰能力仍關閉。
-- 不猜測未知遊戲事件或未經確認的精確輪數。
-
-[辨識模式架構](docs/v2_4a_dna_multi_mode_foundation.md)
-
-### 手機連動／PWA 通知
-
-- 可經區域網路或明確啟用的 Tailscale 私人網路查看桌寵及遊戲語意狀態。
-- 使用 WebSocket 更新狀態，以 PWA Web Push 傳遞符合條件的通知。
-- 連戰中途輪次不推播；確認整批連戰停止時才發送通知。
-- 手機服務、遠端連線及推播均須使用者主動啟用；失敗推播預設關閉。
-
-[私人遠端連動](docs/v2_1b_personal_remote_link.md) · [推播通知](docs/v2_1c_attention_aware_mobile_push.md)
-
----
+手勢透過 ActionRouter 呼叫既有功能，包括顯示台詞、開啟聊天、查看歷史與開啟設定。
 
 ## 開發歷程
 
@@ -127,12 +73,12 @@ ActionRouter 負責分派動作，ActionRegistry 管理已註冊功能與用途�
 | v1.9.5.2 | No Gaze Hotfix | 移除未達預期的滑鼠視線追蹤與 64 方向轉頭功能；素材保留但不參與執行。Git 基準 `a1cd55d`。 |
 | v1.9.5.3 | Maintenance Baseline | 修復 GIF 備援回呼、移除殘留視線設定、修正巢狀預設合併與 GetTickCount64 型別。Git 基準 `bb30606`。 |
 
-歷史文件：
 
-- [v1.5](docs/v1_5_release_notes.md) · [v1.6](docs/v1_6_hybrid_gif_release_notes.md) · [v1.7a](docs/v1_7a_desktop_engine_release_notes.md) · [GIF Hotfix](docs/v1_7a_gif_hotfix_note.md)
-- [v1.9 完整版](docs/v1_9_release_notes.md) · [核心架構](docs/architecture_v1_9.md) · [v1.9.1](docs/v1_9_1_hotfix.md) · [v1.9.2](docs/v1_9_2_release_notes.md)
-- [v1.9.3](docs/v1_9_3_release_notes.md) · [v1.9.4](docs/v1_9_4_release_notes.md) · [v1.9.5](docs/v1_9_5_release_notes.md)
-- [v1.9.5.1](docs/v1_9_5_1_hotfix.md) · [v1.9.5.2](docs/v1_9_5_2_no_gaze_hotfix.md) · [v1.9.5.3](docs/v1_9_5_3_maintenance.md)
+
+
+
+
+
 
 ### 第二階段｜v2.0：應用程式與遊戲感知
 
@@ -144,7 +90,7 @@ ActionRouter 負責分派動作，ActionRegistry 管理已註冊功能與用途�
 | v2.0c.1 | Windows Graphics Capture | 加入 HWND 導向的 WGC 擷取後端，統一 RAM 中的影格；完成畫面正確性、DPI、前景與重啟等指定實機驗收。 |
 | v2.0d | Duet Night Abyss Recognition | 辨識任務完成、結算及失敗，以小型 ROI 和 HSV 模板輸出唯讀事件。 |
 
-歷史文件：[v2.0a](docs/v2_0a_application_awareness.md) · [v2.0b](docs/v2_0b_screen_awareness.md) · [v2.0c](docs/v2_0c_duet_night_abyss_foundation.md) · [v2.0c.1](docs/v2_0c_1_windows_graphics_capture.md) · [v2.0d](docs/v2_0d_duet_night_abyss_recognition.md)
+
 
 ### 第三階段｜v2.1–v2.4：手機連動、角色反應與辨識核心
 
@@ -163,12 +109,12 @@ ActionRouter 負責分派動作，ActionRegistry 管理已註冊功能與用途�
 | v2.4b | Second Mode Integration | 加入驅離模式設定與正常 HUD 診斷；完整事件、連戰能力及實機驗收延後。 |
 | v2.4c | Round Recognition & Mobile UI 2.0 | 中文手機首頁、可靠輪數表示及固定數字區域候選辨識；數字辨識預設關閉，保留未完成聯合實機驗收。 |
 
-歷史文件：
 
-- [v2.1a](docs/v2_1a_mobile_link_foundation.md) · [v2.1b](docs/v2_1b_personal_remote_link.md) · [v2.1b.1](docs/v2_1b_1_recognition_core.md) · [v2.1c](docs/v2_1c_release_notes.md)
-- [v2.2a](docs/v2_2a_release_notes.md) · [v2.2b](docs/v2_2b_release_notes.md)
-- [v2.3a](docs/v2_3a_release_notes.md) · [v2.3b](docs/v2_3b_release_notes.md)
-- [v2.4a](docs/v2_4a_release_notes.md) · [v2.4b](docs/v2_4b_release_notes.md) · [v2.4c](docs/v2_4c_release_notes.md)
+
+
+
+
+
 
 ### 第四階段｜v2.5–v2.8：AI 對話、多模態互動與技能架構
 
@@ -178,11 +124,11 @@ ActionRouter 負責分派動作，ActionRegistry 管理已註冊功能與用途�
 | v2.6a | Dialogue AI | 正式加入 Groq LLM 對話、中文輸入、氣泡、聊天視窗、多對話、本機資料保存與摘要。 |
 | v2.7a | Hand Gesture Interaction | 導入攝影機靜態手勢辨識、安全門控與角色反應；已發布，依驗收文件限定支援範圍。 |
 | v2.8a | Mini Skill System | 建立動作路由、技能核心、統一功能入口與已註冊動作管理；正式發布。 |
-| **v2.8a.1** | **Data Preservation Hotfix** | 修正設定／個人資料的暫時 I/O 風險，進行保留資料的更新及部署；目前正式版本。 |
+| **v2.8a.1** | **Data Preservation Hotfix** | 修正設定／個人資料的暫時 I/O 風險，進行保留資料的更新及部署。 |
 
 v2.6b 等曾列於早期規劃中的後續版本，不強行視為已完成版本；對話摘要已納入 v2.6a 的實際功能範圍。未有足夠證據的其他版本不憑推測補寫發布紀錄。
 
-歷史文件：[v2.6a 對話](docs/v2_6a_dialogue_product_ux.md) · [v2.7a](docs/releases/v2_7a_release.md) · [v2.8a](docs/releases/v2_8a_release.md) · [v2.8a.1](docs/releases/v2_8a_1_release.md) · [資料保留修正](docs/maintenance/v2_8a_1_data_preservation.md)
+
 
 ---
 
@@ -203,7 +149,7 @@ v2.9a 延伸原有攝影機手勢與 Mini Skill System，希望讓手部互動�
 
 - 研究分支：`feature/v2.9a-hand-interaction`
 - 保留檢查點：`742881b3af8d138aa47ee0fefdeab59292a0bd00`
-- 研究進度文件：[v2.9a Development Checkpoint](https://github.com/gamehanker/elysia-desktop-pet/blob/742881b3af8d138aa47ee0fefdeab59292a0bd00/docs/v2_9a_development_checkpoint.md)
+- 研究進度文件：v2.9a Development Checkpoint
 
 空中書寫候選結果與真人比較屬研究證據，不代表辨識器已完成、已凍結或具備穩定的正式應用準確率。v2.9a 本身未完成正式驗收及發布；後續 v2.10 保留相關研發成果。
 
@@ -228,80 +174,29 @@ v2.10 的方向由單一手部互動擴充為更完整的個人 AI 陪伴桌寵�
 - 開發分支：`feature/v2.10a-personal-ai-companion`
 - v2.9a 研究檢查點 `93150cf` 保留於後續開發脈絡，不重新訓練空中書寫模型。
 - 封存前工程檢查點 `d854b21` 的紀錄顯示 Python 回歸 1,048 項、Mobile 21 項通過；這是該次工程測試結果，不等同於全部真人驗收。
-- **Development Final 封存提交：** [`8001f8f`](https://github.com/gamehanker/elysia-desktop-pet/commit/8001f8f75f4182217b10f38131e7bc2cf97442f3)
-- **開發封存標籤：** [`v2.10-dev-final`](https://github.com/gamehanker/elysia-desktop-pet/tree/v2.10-dev-final)
+- **Development Final 封存提交：** `8001f8f`
+- **開發封存標籤：** `v2.10-dev-final`
 
-真人手勢、張嘴、自然語音、跨應用鍵鼠、真實 Groq、睡眠喚醒及長時間穩定性仍有待驗收的項目。封存代表開發成果已保存，**不代表完成正式產品發布，也不取代 v2.8a.1 正式版。**
+真人手勢、張嘴、自然語音、跨應用鍵鼠、真實 Groq、睡眠喚醒及長時間穩定性仍有待驗收的項目。封存代表開發成果已保存，**不代表完成正式產品發布，也不取代當時的 v2.8a.1 正式版。**
 
 ---
 
-## v3.0｜Product Edition（未來規劃）
+## v3.0｜Product Edition
 
-**目標：完成艾莉桌寵的產品化收尾，而不是繼續無限制地增加功能。**
+2026-12-17 正式發布。Tag v3.0 指向 f4bd9af，main 的 7355535 記錄正式發布與檔案驗證。依據為正式發布紀錄及分項真人驗收。
 
-v3.0 將以 v2.10 Development Final 為開發基礎，把歷經多個版本逐步建立的功能整理成完整、易用、可安裝、可維護的個人 AI 陪伴產品。
-
-截至 2026-12-07，`feature/v3.0-product-edition` 已以 `8001f8f` 封存點建立；Part 1 尚未開始。以下為既定產品化企劃方向，不是正式版已完成能力。
-
-| Part | 階段 | 規劃目標 |
+| 項次 | 主題 | 發布紀錄 |
 | --- | --- | --- |
-| 1 | Product Audit｜產品稽核 | 盤點實際功能、歷史技術債、驗收缺口、資料安全及已知錯誤，確認下一階段範圍。 |
-| 2 | Design System｜設計系統 | 統一介面視覺、元件、色彩、文字、提示與互動狀態。 |
-| 3 | Control Center｜控制中心 | 整合原有設定、功能入口與狀態資訊，降低使用者找功能及理解設定的難度。 |
-| 4 | Feature Polish｜功能精修 | 整理既有功能的操作流程、錯誤回饋、權限提示與待完成驗收；不把原型偽裝成完整功能。 |
-| 5 | Branding & Packaging｜品牌及打包 | 統一產品呈現與安裝／啟動體驗，減少開發工具式操作。 |
-| 6 | Performance & Stability｜效能與穩定性 | 評估長時間資源消耗、模型與攝影機生命週期、睡眠喚醒、異常復原、資料保存及整合回歸。 |
-| 7 | Final Release｜最終發布 | 完成指定驗收及版本文件，確認升級、還原及資料保留流程；另行取得正式合併與部署授權。 |
+| 1 | 扼守連戰 | 真人實測通過模式辨識、輪數、連戰、終局與艾莉反應。 |
+| 2 | 手機通知 | 獨立的終局推播已送達鎖屏。修正後由同一場實戰觸發並送達鎖屏的完整流程仍待驗證。 |
+| 3 | AI 對話 | 已實測 Groq 對話與工具確認。生活助手每次執行工具前都會詢問。 |
+| 4 | 日常安排 | 八分類控制中心整合計時、提醒、待辦、活動與收藏。 |
+| 5 | 手勢陪伴 | 攝影機與手勢指定情境通過真人測試，相機睡眠後喚醒仍待驗證。 |
 
-### v3.0 的開發範圍
+## 隱私與已知限制
 
-- 以現有能力的整合、整理、穩定與產品體驗為主。
-- 不新增獨立大型功能，不重新訓練空中書寫模型，不重新製作整套角色動畫。
-- 工程 PASS、真人實機 PASS、使用者豁免及未驗收須分別記錄。
-- v2.10 的已知問題必須保留，未完成功能不得直接標示為 RELEASED。
-- 目標是在產品化完成後轉入維護期，而非宣稱所有未來研究都已實現。
+網站僅展示個人作品，房間互動與手機通知均為示意，不會連接遊戲、攝影機或 AI 服務。
 
-早期路線圖曾把 v3.0 定位於 Long-term Companion（長期記憶與角色成長）；相關能力方向已在 v2.10 研究擴充。本次採用後來確定的 v3.0 Product Edition 產品化收尾企劃。
+桌寵使用 Groq 時會傳送對話所需文字，金鑰由 Windows 認證管理員保存，聊天與摘要留在本機 SQLite。
 
----
-
-## 開始使用（正式版）
-
-1. 使用 Windows 並保留完整的專案目錄。
-2. 執行 `install_dependencies.bat`，安裝核心與 WGC 依賴。
-3. 執行 `run_pet.bat` 啟動桌寵，從右鍵選單調整設定、啟用所需功能。
-4. 若需 AI 對話，在指定桌寵設定視窗中輸入 Groq API 金鑰及模型。
-5. 若需攝影機手勢，依模型說明另行準備本機依賴及模型檔。
-6. 若需 Mobile Link／Push，須由使用者明確啟用；一般本機桌寵使用不需 Tailscale Funnel。
-
-不要把開發封存版當成正式更新套件，也不要直接使用開發版覆蓋日常使用者資料。正式更新與還原須保留設定、聊天、SQLite、配對與憑證；未來的正式部署仍須另行授權。
-
-## 隱私、安全與已知限制
-
-- 攝影機及遊戲畫面在 RAM 處理；不將原始影格、視窗標題、執行路徑或擷取資料傳給手機、LLM 或其他服務。
-- 啟用 AI 對話與摘要時，所需的有限文字會傳送至使用者指定的 AI 服務。金鑰由 Windows 認證管理員保存，不納入 Git。
-- 遊戲模組保持 `observe_only`，不控制鍵盤滑鼠、不讀取遊戲記憶體、不注入；DNA 不退回已知失真的 GDI 擷取。
-- DNA 已驗證範圍主要為扼守、2560×1440；驅離完整事件與連戰能力仍關閉。
-- 數字辨識預設關閉，不猜總輪數。v2.4c 完整連戰重測、桌面完成目視與 Android 真實連戰鎖屏送達的驗收缺口仍保留，不能以較早或受控測試取代。
-- 正式版攝影機睡眠／喚醒復原、長時間攝影機測試及廣泛裝置辨識準確率尚未完整實測。
-- v2.8a.1 已修復指定資料保存問題，但不保證斷電或任意多程序同時寫入下的完整保護。真實 Groq 未於該熱修復重新測試，中文真人驗收使用明確標記的本機 Mock。
-- v1.9.5.2 起已移除滑鼠視線追蹤與 64 方向轉頭；素材存在不代表功能可使用。
-- v2.5a 動畫工程、v2.9a 進階手部互動以及 v2.10 語音、長期記憶、Face Vision、空中書寫、生活與 AI 工具研究／開發成果不應被誤認成 v2.8a.1 正式功能。
-- v2.8a.1 不包含正式 OCR、Face Vision、自然語音或長期語意記憶功能。
-
-## 文件與版本追溯
-
-| 文件 | 用途 |
-| --- | --- |
-| [CHANGELOG.md](CHANGELOG.md) | 歷史功能、修正、暫停開發及完整舊版 README 紀錄。 |
-| [VERSIONING.md](VERSIONING.md) | 版本編號與開發、驗收、合併、發布、部署狀態規範。 |
-| [AGENTS.md](AGENTS.md) | 開發、驗證與 Git 工作規範。 |
-| [release_manifest.json](release_manifest.json) | 正式版本、使用者選擇及研究狀態 Metadata。 |
-| [docs/](docs/) | 各階段的設計、架構、測試與歷史開發文件。 |
-| [v2.8a 發布紀錄](docs/releases/v2_8a_release.md) | 正式歷史基準與發布證據。 |
-| [v2.8a.1 發布紀錄](docs/releases/v2_8a_1_release.md) | 目前正式版的修正與發布狀態。 |
-| [v2.8a.1 資料保留紀錄](docs/maintenance/v2_8a_1_data_preservation.md) | 資料安全、熱修復及實際驗收證據。 |
-
-歷史文件內的「目前」、「下一步」、「未合併」等敘述，屬於文件撰寫當時的狀態。正確的版本追溯須結合 Git、實際程式、驗收與部署紀錄，不以文件標題代替發布證明，也不回填不存在的 PASS。
-
-**正式版仍為 v2.8a.1。v2.9a 已保留研究紀錄，v2.10 已封存開發成果，v3.0 為尚未開始施工的產品化企劃。**
+真人安裝、語音、其他解析度與設備、長時間運作、斷電及一般多程序同時寫入尚未驗證。關閉程式時可能漏顯示提醒。

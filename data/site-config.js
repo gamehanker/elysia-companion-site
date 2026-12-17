@@ -1,6 +1,6 @@
 // 只管理展示網站本身的設定；正式技術資料在 content/PROJECT_README.md。
 window.SITE_CONFIG = {
-  repository: "https://github.com/gamehanker/elysia-desktop-pet",
+  repository: "https://github.com/gamehanker/elysia-companion-site",
   title: "艾莉的房間",
   subtitle: "Elysia · A Little World of Companionship",
   times: [
@@ -22,9 +22,9 @@ window.SITE_CONFIG = {
     {id:"history",label:"回憶相簿",icon:"♡",x:20,y:83,detail:"歷代開發紀錄"},
     {id:"pet",label:"艾莉",icon:"✦",x:43,y:65,detail:"角色互動"},
     {id:"sleep",label:"休息一下",icon:"☾",x:23,y:52,detail:"打哈欠與睡眠"},
-    {id:"features",label:"功能展示",icon:"▣",x:89.6,y:36,detail:"AI 與多模態互動"},
+    {id:"features",label:"功能展示",icon:"▣",x:89.6,y:36,detail:"二重螺旋與 AI 對話"},
     {id:"mobile",label:"手機連動",icon:"▯",x:92,y:51,detail:"私人連動與通知"},
-    {id:"roadmap",label:"未來日曆",icon:"▦",x:93,y:16,detail:"未來產品化路線圖"},
+    {id:"roadmap",label:"發布日曆",icon:"▦",x:93,y:16,detail:"正式版實測紀錄"},
     {id:"tea",label:"午後茶會",icon:"☕",x:91,y:73,detail:"隱藏角色台詞"},
     {id:"time",label:"窗外時光",icon:"☀",x:63,y:28,detail:"切換房間光影"}
   ]
